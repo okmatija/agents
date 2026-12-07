@@ -69,18 +69,20 @@ Pop-Location
 
 1. Read the new entries at the top of `C:\Dev\jai\CHANGELOG.txt` covering everything since the previous version.
 2. Check for newly added or modified files in `C:\Dev\jai\how_to\` (compare file count / modification dates or read new tutorials).
-3. **Compile AND run** small scratch tests against the new `C:\Dev\jai\bin\jai.exe` for:
-   - Any major new language/macro/module features introduced in the release.
-   - Every item currently listed under `Known Compiler Bugs` in `C:\Dev\agents\skills\jai\SKILL.md` — **always verify runtime behavior, not just compilation** (fixes sometimes make broken code compile without fixing runtime execution).
+3. **Compile AND run** every repro in `C:\Dev\agents\skills\jai\references\bug_repros\*.jai` against the new `C:\Dev\jai\bin\jai.exe` (outputting to a temp dir and deleting any generated `.build/` folder afterward):
+   - Always verify **runtime behavior**, not just compilation (fixes sometimes make broken code compile without fixing runtime execution).
+   - If a repro now compiles and exits `0`, the bug is fixed — delete the repro file and prune it from `SKILL.md`.
+   - If a repro still fails, keep it and note it as still broken in the new version.
+4. Also compile and run small scratch tests for any major new language/macro/module features introduced in the release.
 
 ### 5. Update the `jai` Programming Skill
 
-Update `C:\Dev\agents\skills\jai\SKILL.md` and `C:\Dev\agents\skills\jai\references\how-to-index.md`:
+Update `C:\Dev\agents\skills\jai\SKILL.md`, `references/how-to-index.md`, and `references/bug_repros/`:
 
 - Bump the compiler version in frontmatter, headings, and prose.
 - Add concise documentation and verified snippets for new syntax, directives, deprecations, and module breaking changes.
 - Update `references/how-to-index.md` with any new `how_to/` files and append a bullet section for the new beta under `Notable Changes`.
-- Prune fixed bugs from `Known Compiler Bugs` (and update or add any newly discovered/still-broken behaviors).
+- Prune fixed bugs (and delete their `.jai` files from `references/bug_repros/`), and add minimal standalone repros to `references/bug_repros/` for any newly discovered compiler bugs.
 - Commit the updated skill files locally in `C:\Dev\agents` (**never `git push` unless the user explicitly asks**).
 
 ### 6. Report Summary to the User

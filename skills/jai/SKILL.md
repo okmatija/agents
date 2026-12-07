@@ -225,8 +225,10 @@ for_expansion :: (table: *$T/My_Map, body: Code, flags: For_Flags, iterators: Sc
 
 ### Known Compiler Bugs in Beta 0.3.002 (Verified)
 
-- **`defer,scope(caller)` directly inside a `for_expansion` loop body silently does not run:** In `0.3.001` this was a compile error; in `0.3.002` it compiles without error, **but the deferred statement never executes at runtime** (verified on `Hash_Table` `for` loops). **Workaround:** wrap the macro call in an explicit `{ ... }` block so `caller` targets an inner block scope (then the defer fires normally).
-- **`#scope_body` returns `null`:** `#scope_body(#this)`, `#scope_body(proc)`, and `#scope_body(code)` still evaluate to `null` in `0.3.002`.
+Runnable minimal repros live in [references/bug_repros/](./references/bug_repros/) (each exits `0` once fixed; re-run by `jai-update` on every compiler upgrade):
+
+- **`defer,scope(caller)` directly inside a `for_expansion` loop body silently does not run** ([defer_scope_in_for_expansion.jai](./references/bug_repros/defer_scope_in_for_expansion.jai)): In `0.3.001` this was a compile error; in `0.3.002` it compiles without error, **but the deferred statement never executes at runtime**. **Workaround:** wrap the macro call in an explicit `{ ... }` block so `caller` targets an inner block scope (then the defer fires normally).
+- **`#scope_body` returns `null`** ([scope_body_returns_null.jai](./references/bug_repros/scope_body_returns_null.jai)): `#scope_body(#this)`, `#scope_body(proc)`, and `#scope_body(code)` still evaluate to `null` in `0.3.002`.
 
 *(Fixed in `0.3.002`: chained `Scope` member-offset bug `caller.s.field` / `caller.ptr.field`, `Scope` implicit `bool` coercion, and x64 Codeview `Scope` debug warning.)*
 
